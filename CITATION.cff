@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the PhiUSIIL dataset."
+title: "Beyond 99.9 % Accuracy: A Leakage-Aware and Explainable Machine Learning Audit of Phishing URL Detection on the PhiUSIIL Benchmark"
+authors:
+  - family-names: Omer
+    given-names: Shokhan Ali
+    affiliation: "Dukan Technical Institute, Sulaimani Polytechnic University"
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/shokhan-ali/phishing-leakage-audit"
