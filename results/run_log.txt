@@ -1,0 +1,322 @@
+E1
+          cls       n  pct_has_path_or_query  pct_trailing_slash  pct_https_www  pct_http  mean_url_len  unique_regdom
+0  Legitimate  134850                   0.00                0.00         100.00      0.00         27.23         130783
+1    Phishing  100945                  28.22               36.47           2.43     51.26         46.24          43501
+E2
+                       feature     AUC  stump_accuracy  stump_threshold
+3           URLSimilarityIndex  0.9961          0.9968          98.5022
+22                  LineOfCode  0.9903          0.9538         203.5000
+49             NoOfExternalRef  0.9880          0.9625           4.5000
+44                   NoOfImage  0.9796          0.9417           2.5000
+47                 NoOfSelfRef  0.9725          0.9486           3.5000
+46                      NoOfJS  0.9708          0.9294           2.5000
+45                     NoOfCSS  0.9576          0.9036           0.5000
+36                HasSocialNet  0.8947          0.8805           0.5000
+43            HasCopyrightInfo  0.8755          0.8656           0.5000
+32              HasDescription  0.8462          0.8306           0.5000
+19  NoOfOtherSpecialCharsInURL  0.8238          0.7960           2.5000
+23           LargestLineLength  0.8163          0.8219         226.5000
+E3
+  ladder random seed 0
+  ladder random seed 1
+  ladder random seed 2
+  ladder domain-grouped seed 0
+  ladder domain-grouped seed 1
+  ladder domain-grouped seed 2
+E4
+                                                     probe  raw_URL_model  canonical_host_model
+0                    Legitimate, unchanged (false-alarm %)           0.00                  4.69
+1            Legitimate + '/about-us' path (false-alarm %)           9.24                  4.69
+2           Legitimate + '/login.php?id=1' (false-alarm %)          98.11                  4.69
+3  Legitimate, 'https://www.' -> 'http://' (false-alarm %)         100.00                  4.69
+4                             Phishing, unchanged (miss %)           0.57                 19.82
+5      Phishing, rewritten as 'https://www.'+host (miss %)          81.70                 19.82
+E5
+             split                                      features                         model  Accuracy  Acc_sd      F1   F1_sd  Recall  Precision     MCC     AUC    fit_s  ms_per_url
+0   domain-grouped                   F1 All 50 provided features             Gradient boosting    1.0000  0.0000  1.0000  0.0000  1.0000     1.0000  1.0000  1.0000   2.6210      0.0018
+1   domain-grouped                   F1 All 50 provided features           Logistic regression    0.9999  0.0001  0.9999  0.0001  0.9997     1.0000  0.9998  1.0000   0.3470      0.0004
+2   domain-grouped               F2 All minus URLSimilarityIndex             Gradient boosting    0.9999  0.0001  0.9999  0.0001  0.9997     1.0000  0.9998  1.0000   4.7989      0.0033
+3   domain-grouped               F2 All minus URLSimilarityIndex           Logistic regression    0.9993  0.0003  0.9991  0.0004  0.9989     0.9992  0.9985  1.0000   0.3763      0.0003
+4   domain-grouped                 F3 Page-content features only             Gradient boosting    0.9973  0.0012  0.9966  0.0017  0.9946     0.9987  0.9944  0.9999   3.1360      0.0032
+5   domain-grouped                 F3 Page-content features only           Logistic regression    0.9945  0.0005  0.9933  0.0015  0.9954     0.9912  0.9885  0.9998   0.4465      0.0002
+6   domain-grouped               F4 Provided URL-string features             Gradient boosting    0.9974  0.0002  0.9968  0.0007  0.9943     0.9993  0.9946  0.9989   1.9823      0.0025
+7   domain-grouped               F4 Provided URL-string features           Logistic regression    0.9964  0.0003  0.9956  0.0009  0.9916     0.9995  0.9925  0.9985   0.2984      0.0001
+8   domain-grouped                    F5 Char n-grams of raw URL  TF-IDF + logistic regression    0.9972  0.0004  0.9966  0.0009  0.9932     1.0000  0.9942  0.9989  27.8831      0.0561
+9   domain-grouped  F6 Char n-grams of canonical host (debiased)  TF-IDF + logistic regression    0.8636  0.0085  0.8143  0.0386  0.7340     0.9150  0.7178  0.9156  23.1794      0.0344
+10          random                   F1 All 50 provided features             Gradient boosting    1.0000  0.0000  1.0000  0.0000  1.0000     1.0000  1.0000  1.0000   3.1016      0.0021
+11          random                   F1 All 50 provided features           Logistic regression    0.9998  0.0000  0.9998  0.0000  0.9996     1.0000  0.9997  1.0000   0.3539      0.0004
+12          random               F2 All minus URLSimilarityIndex             Gradient boosting    0.9999  0.0000  0.9999  0.0000  0.9999     1.0000  0.9999  1.0000   3.7753      0.0027
+13          random               F2 All minus URLSimilarityIndex           Logistic regression    0.9992  0.0001  0.9991  0.0001  0.9987     0.9994  0.9984  1.0000   0.3868      0.0003
+14          random                 F3 Page-content features only             Gradient boosting    0.9986  0.0001  0.9983  0.0001  0.9978     0.9988  0.9971  1.0000   2.9754      0.0031
+15          random                 F3 Page-content features only           Logistic regression    0.9947  0.0001  0.9938  0.0001  0.9958     0.9918  0.9891  0.9998   0.4640      0.0002
+16          random               F4 Provided URL-string features             Gradient boosting    0.9972  0.0003  0.9967  0.0004  0.9942     0.9993  0.9942  0.9988   1.9773      0.0025
+17          random               F4 Provided URL-string features           Logistic regression    0.9958  0.0004  0.9951  0.0005  0.9908     0.9995  0.9915  0.9983   0.3306      0.0002
+18          random                    F5 Char n-grams of raw URL  TF-IDF + logistic regression    0.9974  0.0002  0.9969  0.0002  0.9938     1.0000  0.9946  0.9991  26.6069      0.0581
+19          random  F6 Char n-grams of canonical host (debiased)  TF-IDF + logistic regression    0.8876  0.0007  0.8587  0.0012  0.7981     0.9294  0.7724  0.9364  23.0541      0.0362
+                       feature    mean     std
+20                     IsHTTPS  0.0040  0.0001
+21                  LineOfCode  0.0007  0.0001
+7                NoOfSubDomain  0.0003  0.0000
+18  NoOfOtherSpecialCharsInURL  0.0000  0.0000
+22           LargestLineLength  0.0000  0.0000
+46                 NoOfSelfRef  0.0000  0.0000
+12            LetterRatioInURL  0.0000  0.0000
+13             NoOfDegitsInURL  0.0000  0.0000
+48             NoOfExternalRef  0.0000  0.0000
+31              HasDescription  0.0000  0.0000
+43                   NoOfImage  0.0000  0.0000
+45                      NoOfJS  0.0000  0.0000
+{
+"raw_URL": {
+"phishing": [
+[
+"/ ",
+20.105803209962975
+],
+[
+"p://w",
+17.105792940896826
+],
+[
+"p://",
+15.507087485136996
+],
+[
+"tp://",
+15.507087485136996
+],
+[
+"ttp:/",
+15.506958809713424
+],
+[
+"ttp:",
+15.506958809713424
+],
+[
+"tp:",
+15.506958809713424
+],
+[
+"p:",
+15.506958809713424
+],
+[
+"tp:/",
+15.506958809713424
+],
+[
+"http:",
+15.506958809713424
+],
+[
+"p:/",
+15.506958809713424
+],
+[
+"m/",
+11.149742860193694
+],
+[
+"om/",
+10.929452539358897
+],
+[
+"com/",
+10.92706505898066
+],
+[
+".com/",
+10.923982522203843
+]
+],
+"legitimate": [
+[
+"s://w",
+-21.175997645963413
+],
+[
+"ww",
+-17.6504726133013
+],
+[
+"/www.",
+-11.01071471277089
+],
+[
+"www.",
+-10.98416993935378
+],
+[
+"ww.",
+-10.794865476913955
+],
+[
+"//www",
+-10.670462893713923
+],
+[
+"/www",
+-10.638595442089072
+],
+[
+"www",
+-10.5908642482238
+],
+[
+"://ww",
+-10.564320514737751
+],
+[
+"//ww",
+-10.564320514737751
+],
+[
+"/ww",
+-10.527908110284807
+],
+[
+"w.",
+-10.370045710502994
+],
+[
+"://w",
+-9.829721655531598
+],
+[
+"//w",
+-9.819051133503539
+],
+[
+"/w",
+-9.128874247369591
+]
+]
+},
+"canonical_host": {
+"phishing": [
+[
+".w",
+12.820544332094803
+],
+[
+"1.",
+9.477601455726152
+],
+[
+".s",
+8.512306682881981
+],
+[
+".ga ",
+8.382824178841352
+],
+[
+".t",
+8.248602871376864
+],
+[
+"ga ",
+8.224450667684241
+],
+[
+".cf",
+7.88474117019117
+],
+[
+".p",
+7.756000298474117
+],
+[
+"3.",
+7.619171979247424
+],
+[
+".we",
+7.458253338432032
+],
+[
+".g",
+7.432462580571009
+],
+[
+"dns",
+7.164344719136501
+],
+[
+".m",
+7.076669829221632
+],
+[
+".d",
+6.9868649135080805
+],
+[
+".cf ",
+6.825327797883864
+]
+],
+"legitimate": [
+[
+"e ",
+-8.561319136293655
+],
+[
+"r ",
+-8.389428018921851
+],
+[
+".go",
+-8.21311559372116
+],
+[
+"i ",
+-8.017363206201967
+],
+[
+".gov",
+-7.896309223647982
+],
+[
+"t ",
+-7.827917960417156
+],
+[
+"u ",
+-7.376721369913655
+],
+[
+".jp ",
+-7.341756116311073
+],
+[
+"jp ",
+-7.341756116311073
+],
+[
+".edu",
+-6.769856355707917
+],
+[
+" p",
+-6.688662285512025
+],
+[
+".ed",
+-6.134367843930599
+],
+[
+".de ",
+-6.064038801805133
+],
+[
+"v ",
+-6.009733768426126
+],
+[
+" m",
+-5.9591355659508025
+]
+]
+}
+}

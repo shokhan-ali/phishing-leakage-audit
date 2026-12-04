@@ -1,0 +1,29 @@
+{
+ "n_numeric_features": 50,
+ "n_content_features": 28,
+ "profile": [
+  {
+   "cls": "Legitimate",
+   "n": 134850,
+   "pct_has_path_or_query": 0.0,
+   "pct_trailing_slash": 0.0,
+   "pct_https_www": 100.0,
+   "pct_http": 0.0,
+   "mean_url_len": 27.228609566184648,
+   "unique_regdom": 130783
+  },
+  {
+   "cls": "Phishing",
+   "n": 100945,
+   "pct_has_path_or_query": 28.22229927188073,
+   "pct_trailing_slash": 36.46837386695726,
+   "pct_https_www": 2.4260736044380606,
+   "pct_http": 51.2645500024766,
+   "mean_url_len": 46.238773589578486,
+   "unique_regdom": 43501
+  }
+ ],
+ "duplicate_urls": 425,
+ "regdom_in_both_classes": 148,
+ "runtime_s": 499.29986847500004
+}

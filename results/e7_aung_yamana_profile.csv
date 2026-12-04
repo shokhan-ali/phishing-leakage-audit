@@ -1,0 +1,5 @@
+dataset,cls,n,pct_https_www,pct_http,pct_has_path_or_query,mean_len
+Aung-Yamana balanced,Legitimate,10000,93.46,3.11,81.38,43.7837
+Aung-Yamana balanced,Phishing,10000,6.4399999999999995,42.95,90.84,80.931
+Aung-Yamana imbalanced,Legitimate,50000,93.116,3.312,81.478,43.77822
+Aung-Yamana imbalanced,Phishing,5000,6.58,42.46,91.16,80.7914

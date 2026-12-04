@@ -1,0 +1,7 @@
+probe,raw_URL_model,canonical_host_model
+"Legitimate, unchanged (false-alarm %)",0.0,4.6903967371153135
+Legitimate + '/about-us' path (false-alarm %),9.236188357434186,4.6903967371153135
+Legitimate + '/login.php?id=1' (false-alarm %),98.10530218761588,4.6903967371153135
+"Legitimate, 'https://www.' -> 'http://' (false-alarm %)",100.0,4.6903967371153135
+"Phishing, unchanged (miss %)",0.574570310565159,19.81772252216554
+"Phishing, rewritten as 'https://www.'+host (miss %)",81.69795433156669,19.81772252216554

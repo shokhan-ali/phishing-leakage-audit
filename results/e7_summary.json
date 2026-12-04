@@ -1,0 +1,16 @@
+{
+ "overlap_regdom_with_phiusiil": {
+  "bal": 3048,
+  "imb": 4084
+ },
+ "ay_bal_unseen_n": 16952,
+ "ay_bal_unseen_pos": 7511,
+ "runtime_s": 2827.6257432039997,
+ "tensorflow": "2.22.0",
+ "epochs": 3,
+ "batch": 256,
+ "maxlen": {
+  "url": 128,
+  "host": 64
+ }
+}
